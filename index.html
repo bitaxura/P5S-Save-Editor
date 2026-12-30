@@ -1,0 +1,1794 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Persona 5 Strikers PC Save Editor (Steam SAVEDATA.BIN)</title>
+  <meta name="description"
+    content="Free browser-based save editor for Persona 5 Strikers on Steam PC. Open SAVEDATA.BIN locally to edit yen, Persona Points, BOND points, protagonist name, character EXP, Persona stock, weapons, armor, items, recipes, and skill cards across slots 1–9.">
+  <meta name="keywords"
+    content="Persona 5 Strikers save editor, P5S save editor, SAVEDATA.BIN editor, Steam PC, Persona 5 Strikers yen editor, Persona Points, BOND points, skill cards, persona stock, character EXP">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#8f0e1f" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111114" media="(prefers-color-scheme: dark)">
+  <!-- When deployed to a live URL, add <link rel="canonical" href="YOUR_URL">, og:url, and og:image here. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Persona 5 Strikers PC Save Editor">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Persona 5 Strikers PC Save Editor (Steam SAVEDATA.BIN)">
+  <meta property="og:description"
+    content="Edit Persona 5 Strikers Steam saves directly in your browser. No uploads — change yen, Persona Points, BOND, character EXP, Persona stock, weapons, items, and skill cards.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Persona 5 Strikers PC Save Editor (Steam SAVEDATA.BIN)">
+  <meta name="twitter:description"
+    content="Edit Persona 5 Strikers Steam saves locally in your browser: yen, Persona Points, BOND, character EXP, Persona stock, gear, consumables, and skill cards.">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23c4001a'/%3E%3Cpath d='M8 14L58 6L52 54L6 58Z' fill='%23000'/%3E%3Ctext x='32' y='43' font-family='Impact,Arial Black,sans-serif' font-style='italic' font-weight='900' font-size='26' text-anchor='middle' fill='%23fff'%3EP5S%3C/text%3E%3C/svg%3E">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Persona 5 Strikers PC Save Editor",
+          "description": "Free browser-based save editor for the Steam PC version of Persona 5 Strikers. Open SAVEDATA.BIN locally to edit yen, Persona Points, BOND points, protagonist name, character EXP, Persona stock, weapons, armor, accessories, consumables, recipes, cash materials, and skill cards in save slots 1 to 9.",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any (modern web browser)",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "featureList": [
+            "Runs locally in the browser with no file uploads",
+            "Automatic Steam SAVEDATA.BIN decryption and re-encryption",
+            "Edit all 9 save slots from one screen",
+            "Change protagonist first and last name, yen, Persona Points, and BOND points",
+            "Edit character EXP for all 10 party members",
+            "Swap Persona stock slots 1 to 10",
+            "Edit quantities for weapons, armor, accessories, consumables, recipes, cash materials, and skill cards",
+            "Downloads a zip with the edited SAVEDATA.BIN and original backup"
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Where is the Persona 5 Strikers PC save file located?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "On Windows, Steam stores your save at %APPDATA%\\SEGA\\Steam\\P5S\\<folder number>\\SAVEDATA.BIN. Close Persona 5 Strikers and back up that file before editing."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the Steam folder number (account ID)?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It is the numeric folder name directly inside %APPDATA%\\SEGA\\Steam\\P5S\\ that contains your SAVEDATA.BIN. The editor uses that number to decrypt and re-encrypt your Steam save file."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is my SAVEDATA.BIN uploaded to a server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Your save file is read, decrypted, edited, and re-encrypted entirely inside your browser on your own device."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What can I edit in Persona 5 Strikers saves?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Across save slots 1 to 9, you can edit the protagonist's first and last name, yen, Persona Points, BOND points, character EXP for all 10 party members, Persona stock slots 1 to 10, weapons, armor, accessories, consumables, recipes, cash materials, and skill cards."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I use the edited save file?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Click Download edited save to get p5s-edited-save.zip. Extract the edited SAVEDATA.BIN and replace the one in your P5S save folder. Keep the untouched copy inside the zip's original folder as a backup."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #8f0e1f;
+      --bg-stripe: rgba(0, 0, 0, 0.06);
+      --card: #ffffff;
+      --card-alt: #f6f6f7;
+      --card-top: #111113;
+      --input-bg: #ffffff;
+      --input-line: #a1a1aa;
+      --ink: #111113;
+      --muted: #4a4a55;
+      --line: #1c1c20;
+      --border-subtle: #d4d4d8;
+      --accent: #b80d22;
+      --accent-bar: #d92638;
+      --accent-soft: #fdf0f2;
+      --accent-ink: #ffffff;
+      --active-bg: #111113;
+      --active-ink: #ffffff;
+      --active-bar: #d92638;
+      --shadow: rgba(0, 0, 0, 0.32);
+      --badge-bg: #18181b;
+      --badge-ink: #ffffff;
+      --code-bg: #ececef;
+      --ok-bg: #111113;
+      --ok-ink: #ffffff;
+      box-sizing: border-box;
+      padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111114;
+        --bg-stripe: rgba(184, 13, 34, 0.06);
+        --card: #1b1b20;
+        --card-alt: #24242b;
+        --card-top: #b80d22;
+        --input-bg: #131317;
+        --input-line: #4e4e5a;
+        --ink: #f4f4f5;
+        --muted: #b8b8c4;
+        --line: #34343e;
+        --border-subtle: #31313b;
+        --accent: #b80d22;
+        --accent-bar: #ff4757;
+        --accent-soft: #2f1519;
+        --accent-ink: #ffffff;
+        --active-bg: #b80d22;
+        --active-ink: #ffffff;
+        --active-bar: #ff7b86;
+        --shadow: rgba(0, 0, 0, 0.55);
+        --badge-bg: #3a1419;
+        --badge-ink: #ffffff;
+        --code-bg: #2a2a33;
+        --ok-bg: #b80d22;
+        --ok-ink: #ffffff;
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #111114;
+      --bg-stripe: rgba(184, 13, 34, 0.06);
+      --card: #1b1b20;
+      --card-alt: #24242b;
+      --card-top: #b80d22;
+      --input-bg: #131317;
+      --input-line: #4e4e5a;
+      --ink: #f4f4f5;
+      --muted: #b8b8c4;
+      --line: #34343e;
+      --border-subtle: #31313b;
+      --accent: #b80d22;
+      --accent-bar: #ff4757;
+      --accent-soft: #2f1519;
+      --accent-ink: #ffffff;
+      --active-bg: #b80d22;
+      --active-ink: #ffffff;
+      --active-bar: #ff7b86;
+      --shadow: rgba(0, 0, 0, 0.55);
+      --badge-bg: #3a1419;
+      --badge-ink: #ffffff;
+      --code-bg: #2a2a33;
+      --ok-bg: #b80d22;
+      --ok-ink: #ffffff;
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        linear-gradient(180deg, rgba(143, 14, 31, 0.28) 0%, transparent 18rem),
+        repeating-linear-gradient(-45deg, var(--bg-stripe) 0 14px, transparent 14px 28px),
+        var(--bg);
+      color: var(--ink);
+      font: 15px/1.5 system-ui, -apple-system, sans-serif;
+    }
+
+    .wrap {
+      width: min(74rem, 100%);
+      margin: 0 auto;
+      padding: 1.25rem 1rem 2rem;
+    }
+
+    main.wrap {
+      padding-top: 0;
+      padding-bottom: 5.5rem;
+    }
+
+    .hero {
+      padding-bottom: 0.75rem;
+    }
+
+    h1 {
+      display: inline-block;
+      max-width: 100%;
+      margin: 0;
+      background: #0e0e10;
+      color: #ffffff;
+      font: italic 900 clamp(1.5rem, 5.2vw, 2.65rem)/1.05 Impact, "Arial Black", sans-serif;
+      letter-spacing: 0.01em;
+      padding: 0.55rem 1rem;
+      transform: rotate(-1.2deg);
+      box-shadow: 6px 6px 0 var(--accent);
+      border: 2px solid #0e0e10;
+    }
+
+    .subtitle {
+      margin: 0.85rem 0 0;
+      display: inline-block;
+      background: #0e0e10;
+      color: #f4f4f5;
+      padding: 0.35rem 0.7rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.28);
+    }
+
+    .subtitle code {
+      color: #ffe169;
+      background: transparent;
+      padding: 0;
+      font-weight: 700;
+    }
+
+    h2 {
+      margin: 0;
+      font: italic 900 1.2rem/1.15 Impact, "Arial Black", sans-serif;
+      letter-spacing: 0.025em;
+      text-transform: uppercase;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--card-top);
+      box-shadow: 0 6px 18px var(--shadow);
+      padding: 1.05rem 1.15rem;
+      margin-top: 1.15rem;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.35rem 0.75rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--border-subtle);
+    }
+
+    .meta,
+    .hint,
+    .note {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .note {
+      margin-bottom: 0.65rem;
+    }
+
+    .hint {
+      margin-top: 0.35rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.28rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    input,
+    select,
+    button {
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      border: 1.5px solid var(--input-line);
+      background: var(--input-bg);
+      color: var(--ink);
+      font: inherit;
+    }
+
+    input::placeholder {
+      color: var(--muted);
+      opacity: 0.85;
+    }
+
+    input:hover,
+    select:hover {
+      border-color: var(--ink);
+    }
+
+    input[type="file"] {
+      padding: 0.38rem 0.5rem;
+      cursor: pointer;
+    }
+
+    button {
+      border-color: var(--active-bg);
+      background: var(--active-bg);
+      color: var(--active-ink);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-ghost {
+      width: auto;
+      background: var(--card-alt);
+      color: var(--ink);
+      border-color: var(--input-line);
+      white-space: nowrap;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    :focus-visible {
+      outline: 3px solid #ffd400;
+      outline-offset: 2px;
+    }
+
+    code {
+      overflow-wrap: anywhere;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--code-bg);
+      padding: 0.08rem 0.28rem;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* Setup bar — always on main screen */
+    .setup-grid {
+      display: grid;
+      grid-template-columns: minmax(14rem, 1fr) minmax(16rem, 1.3fr);
+      gap: 0.9rem;
+      align-items: start;
+    }
+
+    .drop-wrap {
+      padding: 0.6rem 0.75rem;
+      border: 2px dashed var(--input-line);
+      background: var(--card-alt);
+    }
+
+    .drop-wrap.dragover {
+      border-style: solid;
+      border-color: var(--accent-bar);
+      background: var(--accent-soft);
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 0.18rem 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+    }
+
+    /* Feature overview shown before save loads */
+    .feature-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+      gap: 0.65rem;
+    }
+
+    .feature-grid li {
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent);
+      background: var(--card-alt);
+      padding: 0.7rem 0.8rem;
+    }
+
+    .feature-grid strong {
+      display: block;
+      margin-bottom: 0.2rem;
+      font-size: 0.95rem;
+    }
+
+    .feature-grid span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Visible 9-slot picker (replaces <select>) */
+    #slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(6.8rem, 1fr));
+      gap: 0.5rem;
+    }
+
+    .slot-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.1rem;
+      padding: 0.5rem 0.6rem;
+      background: var(--card-alt);
+      color: var(--ink);
+      border: 1.5px solid var(--border-subtle);
+      text-align: left;
+      font-weight: 700;
+      position: relative;
+    }
+
+    .slot-btn:hover {
+      border-color: var(--accent-bar);
+    }
+
+    .slot-btn[aria-checked="true"] {
+      background: var(--active-bg);
+      border-color: var(--active-bg);
+      color: var(--active-ink);
+      box-shadow: inset 0 -4px var(--active-bar);
+    }
+
+    .slot-num {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .slot-btn[aria-checked="true"] .slot-num {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .slot-name {
+      font-size: 0.92rem;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .slot-btn.is-empty .slot-name {
+      color: var(--muted);
+      font-weight: 500;
+      font-style: italic;
+    }
+
+    .slot-btn[aria-checked="true"].is-empty .slot-name {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .slot-btn.has-changes::after {
+      content: "";
+      position: absolute;
+      top: 0.42rem;
+      right: 0.42rem;
+      width: 0.55rem;
+      height: 0.55rem;
+      background: var(--accent-bar);
+      border: 1px solid #fff;
+      transform: rotate(45deg);
+    }
+
+    /* Core stats grid */
+    .core-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.8rem;
+    }
+
+    .field.changed input {
+      border-color: var(--accent-bar);
+      border-left: 5px solid var(--accent-bar);
+      background: var(--accent-soft);
+      font-weight: 700;
+    }
+
+    /* Characters + Personas side by side */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+      align-items: start;
+    }
+
+    .edit-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem 0.65rem;
+    }
+
+    .edit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin: 0;
+      padding: 0.42rem 0.55rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--card-alt);
+      font-weight: 600;
+      font-size: 0.89rem;
+    }
+
+    .edit-row .row-label {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .lv-badge {
+      display: inline-block;
+      margin-left: 0.35rem;
+      padding: 0.08rem 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--badge-bg);
+      color: var(--badge-ink);
+      vertical-align: middle;
+    }
+
+    .edit-row input {
+      width: 6.4rem;
+      padding: 0.32rem 0.45rem;
+      flex: none;
+    }
+
+    .edit-row select {
+      width: 9.2rem;
+      max-width: 58%;
+      padding: 0.32rem 0.35rem;
+      flex: none;
+    }
+
+    .edit-row.changed {
+      background: var(--accent-soft);
+      border-color: var(--accent-bar);
+      border-left: 5px solid var(--accent-bar);
+      font-weight: 700;
+    }
+
+    /* Inventory tabs & grid */
+    #tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.75rem;
+    }
+
+    #tabs button {
+      width: auto;
+      padding: 0.38rem 0.7rem;
+      background: var(--card-alt);
+      color: var(--ink);
+      border: 1.5px solid var(--border-subtle);
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    #tabs button:hover {
+      border-color: var(--accent-bar);
+    }
+
+    #tabs button[aria-selected="true"] {
+      background: var(--active-bg);
+      border-color: var(--active-bg);
+      color: var(--active-ink);
+      box-shadow: inset 0 -4px var(--active-bar);
+    }
+
+    .tab-count {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    #tabs button[aria-selected="true"] .tab-count {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .tab-dirty {
+      font-size: 0.72rem;
+      padding: 0 0.32rem;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+    }
+
+    #tabs button[aria-selected="true"] .tab-dirty {
+      background: #0e0e10;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .search-wrap {
+      flex: 1 1 14rem;
+    }
+
+    label.check {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin: 0;
+      padding: 0.46rem 0.65rem;
+      border: 1.5px solid var(--input-line);
+      background: var(--card-alt);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .check input {
+      width: auto;
+      margin: 0;
+      accent-color: var(--accent);
+    }
+
+    .inv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem;
+    }
+
+    .inv-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin: 0;
+      padding: 0.4rem 0.55rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--card-alt);
+      font-weight: 500;
+      font-size: 0.89rem;
+    }
+
+    .inv-row .row-label {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .cat-tag {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .inv-row input {
+      width: 4.3rem;
+      padding: 0.3rem 0.4rem;
+      flex: none;
+    }
+
+    .inv-row.changed {
+      background: var(--accent-soft);
+      border-color: var(--accent-bar);
+      border-left: 5px solid var(--accent-bar);
+      font-weight: 700;
+    }
+
+    .empty-hint {
+      margin: 0.4rem 0 0.6rem;
+      padding: 0.65rem 0.8rem;
+      border: 1.5px dashed var(--input-line);
+      background: var(--card-alt);
+      font-size: 0.9rem;
+    }
+
+    .empty-hint button {
+      display: inline-block;
+      width: auto;
+      margin-left: 0.4rem;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.84rem;
+    }
+
+    .zip-note {
+      margin: 0.95rem 0 0;
+      padding: 0.7rem 0.9rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      font-size: 0.89rem;
+    }
+
+    /* Sticky bottom bar */
+    #bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom, 0));
+      border-top: 3px solid var(--accent);
+      background: var(--card);
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .bar-inner {
+      width: min(74rem, 100%);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.9rem;
+    }
+
+    .bar-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 0.75rem;
+      min-width: 0;
+    }
+
+    #bar:has(#msg:empty):not(:has(#dl:not([hidden]))):not(:has(#changes:not([hidden]))) {
+      display: none;
+    }
+
+    #bar p {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .changes-badge {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    #bar button {
+      width: auto;
+      padding: 0.55rem 1.2rem;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 1.5px solid #0e0e10;
+      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+      white-space: nowrap;
+    }
+
+    #bar button:hover {
+      background: #9e0b1d;
+    }
+
+    /* Expandable sections */
+    details.fold {
+      margin: 0;
+    }
+
+    details.fold > summary {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem 0.75rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    details.fold > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.fold > summary:hover h2 {
+      color: var(--accent-bar);
+    }
+
+    details.fold[open] > summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--border-subtle);
+    }
+
+    .sum-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-left: auto;
+    }
+
+    .sum-right::after {
+      content: "+";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      font: 900 1.05rem/1 system-ui, sans-serif;
+      background: var(--card-alt);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--ink);
+      flex: none;
+    }
+
+    details.fold[open] > summary .sum-right::after {
+      content: "−";
+      background: var(--active-bg);
+      border-color: var(--active-bg);
+      color: var(--active-ink);
+    }
+
+    .section-compact {
+      padding-block: 0.8rem;
+    }
+
+    /* FAQ & Footer */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+      gap: 0.65rem;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border-subtle);
+      background: var(--card-alt);
+      padding: 0.75rem 0.85rem;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 0.3rem;
+      font-size: 0.96rem;
+    }
+
+    .faq-item p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    footer {
+      width: min(74rem, 100%);
+      margin: 0 auto;
+      padding: 0 1rem 5.5rem;
+    }
+
+    footer p {
+      margin: 0;
+      background: #0e0e10;
+      color: #e4e4e7;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.82rem;
+      border-left: 4px solid var(--accent);
+    }
+
+    @media (max-width: 960px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .core-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .inv-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        padding-inline: 0.65rem;
+      }
+
+      .setup-grid,
+      .core-grid,
+      .edit-list,
+      .inv-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 0.85rem;
+      }
+
+      .bar-inner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      #bar button {
+        width: 100%;
+      }
+
+      .edit-row select {
+        max-width: 62%;
+      }
+
+      footer {
+        padding-inline: 0.65rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="wrap hero">
+    <h1>Persona 5 Strikers PC Save Editor</h1>
+    <p class="subtitle">Edit Steam <code>SAVEDATA.BIN</code> directly in your browser no uploads.</p>
+  </header>
+
+  <main class="wrap">
+    <section id="setup" aria-labelledby="setup-h">
+      <div class="section-head">
+        <h2 id="setup-h">1. Open your save</h2>
+        <span id="file-status" class="status-pill" hidden></span>
+      </div>
+      <div class="setup-grid">
+        <div class="field">
+          <label for="id">Steam folder number (account ID)</label>
+          <input id="id" inputmode="numeric" autocomplete="off" placeholder="e.g. 123456789">
+          <p class="hint">From <code>%APPDATA%\SEGA\Steam\P5S\&lt;number&gt;\SAVEDATA.BIN</code></p>
+        </div>
+        <div class="field drop-wrap" id="drop">
+          <label for="file">SAVEDATA.BIN</label>
+          <input id="file" type="file" accept=".bin,application/octet-stream">
+          <p class="hint">Drop file here or click to browse. <strong>Close the game and back up your save
+              first.</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="overview" class="section-compact" aria-labelledby="overview-h">
+      <details class="fold">
+        <summary>
+          <h2 id="overview-h">What you can edit</h2>
+          <span class="sum-right">
+            <span class="meta">Yen · PP · BOND · EXP · Personas · Items · Skill Cards</span>
+          </span>
+        </summary>
+        <ul class="feature-grid">
+          <li>
+            <strong>Protagonist &amp; Currencies</strong>
+            <span>First and last name, Yen, Persona Points, and BOND points across save slots 1 to 9.</span>
+          </li>
+          <li>
+            <strong>Character EXP</strong>
+            <span>Adjust total EXP for Joker and all 9 Phantom Thieves right on the main screen.</span>
+          </li>
+          <li>
+            <strong>Persona Stock</strong>
+            <span>Inspect and swap Persona stock slots 1 to 10 directly without extra menus.</span>
+          </li>
+          <li>
+            <strong>Gear &amp; Inventory</strong>
+            <span>Set quantities (0–99) for weapons, armor, accessories, consumables, recipes, and cash materials.</span>
+          </li>
+          <li>
+            <strong>Skill Cards</strong>
+            <span>Search and edit skill cards across every category at once, or filter to owned items only.</span>
+          </li>
+          <li>
+            <strong>Local &amp; Safe Backup</strong>
+            <span>Files stay in your browser. Downloads pack your edited save alongside the untouched original.</span>
+          </li>
+        </ul>
+      </details>
+    </section>
+
+    <div id="ed" hidden>
+      <section aria-labelledby="slots-h">
+        <div class="section-head">
+          <h2 id="slots-h">2. Pick a save slot</h2>
+          <span class="meta">Only edit slots you have saved to in-game.</span>
+        </div>
+        <div id="slots" role="radiogroup" aria-label="Save slots 1 to 9"></div>
+      </section>
+
+      <section aria-labelledby="core-h">
+        <div class="section-head">
+          <h2 id="core-h">Protagonist &amp; Currencies</h2>
+          <span class="meta">Whole numbers 0 to 999,999,999</span>
+        </div>
+        <div class="core-grid">
+          <div class="field" id="wrap-first">
+            <label for="first">First name</label>
+            <input id="first" maxlength="8">
+          </div>
+          <div class="field" id="wrap-last">
+            <label for="last">Last name</label>
+            <input id="last" maxlength="8">
+          </div>
+          <div class="field" id="wrap-yen">
+            <label for="yen">Yen</label>
+            <input id="yen" type="number" min="0" max="999999999">
+          </div>
+          <div class="field" id="wrap-pp">
+            <label for="pp">Persona Points</label>
+            <input id="pp" type="number" min="0" max="999999999">
+          </div>
+          <div class="field" id="wrap-bond">
+            <label for="bond">BOND points</label>
+            <input id="bond" type="number" min="0" max="999999999">
+          </div>
+        </div>
+      </section>
+
+      <div class="two-col">
+        <section aria-labelledby="exp-h">
+          <details class="fold" open>
+            <summary>
+              <h2 id="exp-h">Character EXP</h2>
+              <span class="sum-right">
+                <span class="meta">0 to 99,999,999</span>
+              </span>
+            </summary>
+            <p class="note">Raise a character’s total EXP, then win a battle so the game can level them up. Experimental:
+              try a small increase first.</p>
+            <div id="exp-list" class="edit-list"></div>
+          </details>
+        </section>
+
+        <section aria-labelledby="per-h">
+          <details class="fold" open>
+            <summary>
+              <h2 id="per-h">Persona stock</h2>
+              <span class="sum-right">
+                <span class="meta">Slots 1–10</span>
+              </span>
+            </summary>
+            <p class="note">Swapping a persona is experimental: its level and skills may not match. Keep a backup.</p>
+            <div id="per-list" class="edit-list"></div>
+          </details>
+        </section>
+      </div>
+
+      <section aria-labelledby="inv-h">
+        <details class="fold" open>
+          <summary>
+            <h2 id="inv-h">Inventory &amp; Skill Cards</h2>
+            <span class="sum-right">
+              <span class="meta" id="inv-count"></span>
+            </span>
+          </summary>
+          <div id="tabs" role="tablist" aria-label="Inventory categories"></div>
+          <div class="toolbar">
+            <div class="search-wrap">
+              <label for="find" class="sr-only">Search inventory and skill cards</label>
+              <input id="find" type="search" placeholder="Search weapons, items, skill cards...">
+            </div>
+            <label class="check">
+              <input id="owned" type="checkbox">
+              Owned only
+            </label>
+            <button type="button" id="max" class="btn-ghost">Set shown to 99</button>
+          </div>
+          <p class="note">Quantities go from 0 to 99. Check a few against the game first.</p>
+          <p id="empty-hint" class="empty-hint" hidden></p>
+          <div id="list" class="inv-grid"></div>
+        </details>
+      </section>
+
+      <p class="zip-note">
+        You get a zip containing your edited <code>SAVEDATA.BIN</code>. Copy it over the one in your save folder.
+        The zip’s <code>original</code> folder holds your untouched file.
+      </p>
+    </div>
+
+    <section id="faq" class="section-compact" aria-labelledby="faq-h">
+      <details class="fold">
+        <summary>
+          <h2 id="faq-h">How to use &amp; FAQ</h2>
+          <span class="sum-right">
+            <span class="meta">Save path, Steam ID, privacy &amp; restoring backups</span>
+          </span>
+        </summary>
+        <div class="faq-grid">
+          <article class="faq-item">
+            <h3>Where is the Persona 5 Strikers PC save file located?</h3>
+            <p>On Windows, Steam stores your save at
+              <code>%APPDATA%\SEGA\Steam\P5S\&lt;folder number&gt;\SAVEDATA.BIN</code>. Close Persona 5 Strikers and back
+              up that file before editing.</p>
+          </article>
+          <article class="faq-item">
+            <h3>What is the Steam folder number (account ID)?</h3>
+            <p>It is the numeric folder name directly inside <code>%APPDATA%\SEGA\Steam\P5S\</code> that contains your
+              <code>SAVEDATA.BIN</code>. The editor uses that number to decrypt and re-encrypt your Steam save file.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Is my SAVEDATA.BIN uploaded to a server?</h3>
+            <p>No. Your save file is read, decrypted, edited, and re-encrypted entirely inside your browser on your own
+              device.</p>
+          </article>
+          <article class="faq-item">
+            <h3>What can I edit in Persona 5 Strikers saves?</h3>
+            <p>Across save slots 1 to 9, you can edit the protagonist’s first and last name, yen, Persona Points, BOND
+              points, character EXP for all 10 party members, Persona stock slots 1 to 10, weapons, armor, accessories,
+              consumables, recipes, cash materials, and skill cards.</p>
+          </article>
+          <article class="faq-item">
+            <h3>How do I use the edited save file?</h3>
+            <p>Click <strong>Download edited save</strong> to get <code>p5s-edited-save.zip</code>. Extract the edited
+              <code>SAVEDATA.BIN</code> and replace the one in your P5S save folder. Keep the untouched copy inside the
+              zip’s <code>original</code> folder as a backup.</p>
+          </article>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p>Unofficial, fan-made save editor for the Steam PC version of Persona 5 Strikers. Not affiliated with ATLUS or
+      SEGA. Always keep a backup of your save file.</p>
+  </footer>
+
+  <div id="bar">
+    <div class="bar-inner">
+      <div class="bar-info">
+        <p id="msg" role="status"></p>
+        <span id="changes" class="changes-badge" hidden></span>
+      </div>
+      <button type="button" id="dl" hidden>Download edited save</button>
+    </div>
+  </div>
+
+  <script>
+    const $ = (i) => document.getElementById(i);
+    const SIZE = 0x55DEA0;
+    const STRIDE = 0x88E36;
+    const NUM = { yen: 0x1106E0, pp: 0x1106E4, bond: 0x110534 };
+    const NAME = { first: 0x110694, last: 0x1106B5 };
+
+    let base, data, orig, view, key, wasEnc, slot = 1, activeFile = null, activeCat = 0;
+    const say = (t) => $("msg").textContent = t;
+
+    function crypt(a, k) {
+      let s = (k ^ 0x20090501) >>> 0;
+      let sum = 0;
+      const n = a.length - 4;
+
+      for (let i = 0; i < n; i++) {
+        s = (Math.imul(s, 0x41C64E6D) + 12345) >>> 0;
+        sum = (sum + a[i]) & 255;
+        a[i] ^= s >>> 16;
+      }
+      a[n] = sum;
+    }
+
+    const isEnc = (a) => {
+      const v = new DataView(a.buffer).getInt32(4, true);
+      return v < -1 || v > 9;
+    };
+    const off = (b, s = slot) => b + (s - 1) * STRIDE;
+
+    function readName(o, s = slot) {
+      const b = data.subarray(off(o, s), off(o, s) + 33);
+      return new TextDecoder().decode(
+        b.subarray(0, Math.max(0, b.indexOf(0)))
+      );
+    }
+
+    function diffBytes(start, len) {
+      for (let i = 0; i < len; i++) {
+        if (data[start + i] !== base[start + i]) return true;
+      }
+      return false;
+    }
+
+    function showCoreMarks() {
+      for (const k in NUM) {
+        $("wrap-" + k).classList.toggle("changed", diffBytes(off(NUM[k]), 4));
+      }
+      for (const k in NAME) {
+        $("wrap-" + k).classList.toggle("changed", diffBytes(off(NAME[k]), 33));
+      }
+    }
+
+    function show() {
+      for (const k in NUM) {
+        $(k).value = view.getUint32(off(NUM[k]), true);
+      }
+      for (const k in NAME) {
+        $(k).value = readName(NAME[k]);
+      }
+      showCoreMarks();
+    }
+
+    function store(silent = false) {
+      for (const k in NUM) {
+        const raw = $(k).value;
+        const v = Number(raw);
+        if (
+          raw === "" ||
+          !Number.isInteger(v) ||
+          v < 0 ||
+          v > 999999999
+        ) {
+          if (!silent) {
+            say("Use a whole number from 0 to 999,999,999.");
+            $(k).focus();
+          }
+          return false;
+        }
+      }
+
+      for (const k in NAME) {
+        if ($(k).value !== readName(NAME[k])) {
+          const b = new TextEncoder().encode($(k).value);
+          if (b.length > 32) {
+            if (!silent) say("That name is too long.");
+            return false;
+          }
+          data.fill(0, off(NAME[k]), off(NAME[k]) + 33);
+          data.set(b, off(NAME[k]));
+        }
+      }
+
+      for (const k in NUM) {
+        view.setUint32(off(NUM[k]), Number($(k).value), true);
+      }
+      if (!silent) say("");
+      showCoreMarks();
+      refreshMeta();
+      return true;
+    }
+
+    function buildSlots() {
+      const wrap = $("slots");
+      wrap.replaceChildren(...Array.from({ length: 9 }, (_, i) => {
+        const n = i + 1;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "slot-btn";
+        btn.setAttribute("role", "radio");
+        btn.setAttribute("aria-checked", n === slot);
+        btn.dataset.slot = n;
+
+        const num = document.createElement("span");
+        num.className = "slot-num";
+        num.textContent = `Slot ${n}`;
+
+        const nm = document.createElement("span");
+        nm.className = "slot-name";
+        const first = readName(NAME.first, n);
+        nm.textContent = first || "Empty";
+        btn.classList.toggle("is-empty", !first);
+
+        btn.append(num, nm);
+        btn.onclick = () => selectSlot(n);
+        return btn;
+      }));
+
+      wrap.onkeydown = (e) => {
+        const dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (!dir) return;
+        e.preventDefault();
+        const next = ((slot - 1 + dir + 9) % 9) + 1;
+        if (selectSlot(next)) {
+          wrap.children[next - 1].focus();
+        }
+      };
+    }
+
+    function selectSlot(next) {
+      if (next === slot) return true;
+      if (!store()) return false;
+      slot = next;
+      show();
+      renderCharacters();
+      renderPersonas();
+      renderInventory();
+      refreshMeta();
+      return true;
+    }
+
+    async function load() {
+      const f = activeFile || $("file").files[0];
+      const id = $("id").value.trim();
+      if (!f) return;
+
+      $("ed").hidden = true;
+      $("dl").hidden = true;
+      $("file-status").hidden = true;
+      $("overview").hidden = false;
+      $("changes").hidden = true;
+
+      if (f.size !== SIZE) {
+        return say("This isn’t a PC Strikers save: the size is wrong.");
+      }
+
+      orig = new Uint8Array(await f.arrayBuffer());
+      data = orig.slice();
+      wasEnc = isEnc(data);
+
+      if (wasEnc) {
+        if (!/^\d+$/.test(id)) {
+          return say("Enter the folder number to unlock this file.");
+        }
+        key = Number(BigInt(id) & 0xffffffffn);
+        crypt(data, key);
+        if (isEnc(data)) {
+          return say("Couldn’t unlock the file. Check the folder number.");
+        }
+      }
+
+      view = new DataView(data.buffer);
+      base = data.slice();
+      slot = 1;
+      buildSlots();
+      show();
+      renderCharacters();
+      renderPersonas();
+      renderInventory();
+      refreshMeta();
+
+      $("file-status").textContent = `${f.name} · ${wasEnc ? "Encrypted Steam save" : "Unencrypted save"}`;
+      $("file-status").hidden = false;
+      $("overview").hidden = true;
+      $("ed").hidden = false;
+      $("dl").hidden = false;
+      say("Save loaded. Only edit slots you have saved to in the game.");
+    }
+
+    try {
+      $("id").value = localStorage.getItem("p5sid") || "";
+    } catch (e) { }
+
+    const saveId = () => {
+      try {
+        localStorage.setItem("p5sid", $("id").value.trim());
+      } catch (e) { }
+    };
+
+    $("file").onchange = () => {
+      activeFile = $("file").files[0] || null;
+      saveId();
+      load();
+    };
+
+    $("id").onchange = () => {
+      saveId();
+      load();
+    };
+
+    $("id").onkeydown = (e) => {
+      if (e.key === "Enter") {
+        saveId();
+        load();
+      }
+    };
+
+    const drop = $("drop");
+    ["dragenter", "dragover"].forEach((ev) => {
+      drop.addEventListener(ev, (e) => {
+        e.preventDefault();
+        drop.classList.add("dragover");
+      });
+    });
+    ["dragleave", "drop"].forEach((ev) => {
+      drop.addEventListener(ev, () => drop.classList.remove("dragover"));
+    });
+    drop.addEventListener("drop", (e) => {
+      e.preventDefault();
+      const f = e.dataTransfer?.files?.[0];
+      if (!f) return;
+      activeFile = f;
+      try {
+        const dt = new DataTransfer();
+        dt.items.add(f);
+        $("file").files = dt.files;
+      } catch (err) { }
+      saveId();
+      load();
+    });
+
+    for (const k of [...Object.keys(NUM), ...Object.keys(NAME)]) {
+      $(k).addEventListener("input", () => {
+        if (data) store(true);
+      });
+    }
+    const CATS = [["Weapons", [["Rebel Knife", 1110308], ["Blizz Dagger", 1110310], ["Silver Dagger", 1110312], ["Kukri", 1110314], ["Athame", 1110316], ["Igniter", 1110318], ["Skinning Knife", 1110320], ["Kopis", 1110322], ["Arsene's Cane S", 1110324], ["Killing Scalpel", 1110326], ["Quality Kopis", 1110328], ["Kris Dagger", 1110330], ["Parrying Dagger", 1110332], ["Machete", 1110334], ["Pro Parrying Dagger", 1110336], ["Misericorde", 1110338], ["Paradise Lost S", 1110340], ["Cocytus", 1110342], ["Normal Rod", 1110358], ["Mace", 1110360], ["Hell Slugger", 1110362], ["Heavy Steel Pipe", 1110364], ["Battle Hammer", 1110366], ["Iron Pipe", 1110368], ["Heavy Mace", 1110370], ["Spike Rod", 1110372], ["Bush Hammer", 1110374], ["Demon Pipe", 1110376], ["Big Sleep Stick", 1110378], ["Dragon God Pole", 1110380], ["Grand Presser", 1110382], ["Mjolnir S", 1110384], ["Ruyi Jingu Bang S", 1110386], ["Super Megaton Rod", 1110388], ["Ukonvasara", 1110390], ["Bandit Sword", 1110408], ["Falchion", 1110410], ["Ryozanpaku Sword", 1110412], ["Sonic Blade", 1110414], ["Scimitar", 1110416], ["Talwar", 1110418], ["Sleeper Blade", 1110420], ["Shamshir", 1110422], ["Headhunter Ladle S", 1110424], ["Resting Sword", 1110426], ["Chief's Cutlass", 1110428], ["Damascus Sword", 1110430], ["Heavy Saber", 1110432], ["God Saber", 1110434], ["Bright Sword", 1110436], ["Answerer", 1110438], ["Cosmic Sword S", 1110440], ["Eckesachs", 1110442], ["Leather Whip", 1110458], ["Heat Whip", 1110460], ["Fundo-Kusari", 1110462], ["Dominatrix Whip", 1110464], ["Skin Ripper", 1110466], ["Goat Leather Whip", 1110468], ["Warrior Whip", 1110470], ["Burn Whip", 1110472], ["Hero Whip", 1110474], ["Whip Sword", 1110476], ["Masquerade Whip S", 1110478], ["Striking Tail", 1110480], ["Great Whip Sword", 1110482], ["Queen's Whip", 1110484], ["Chain Whip", 1110486], ["Bone Eater Whip", 1110488], ["Naraku Whip S", 1110490], ["Sea of Stars Whip", 1110492], ["Katana", 1110508], ["Unmarked Katana", 1110510], ["Gunto", 1110512], ["Imitation Katana", 1110514], ["Antique Gunto", 1110516], ["Seishiki Sword", 1110518], ["Jagato", 1110520], ["Muramasa", 1110522], ["Imperial Katana", 1110524], ["Senryo Yakusha S", 1110526], ["Fury Blade", 1110528], ["Iai Katana", 1110530], ["Orochito", 1110532], ["Owazamono", 1110534], ["Master's Iai Katana", 1110536], ["Red Demon Blade", 1110538], ["Usumidori S", 1110540], ["Ame-no-Habakiri", 1110542], ["Brass Knuckles", 1110558], ["Delta Knuckles", 1110560], ["Heavy Grip", 1110562], ["Hell Knuckles", 1110564], ["Heavy Pound", 1110566], ["Clenched Fist", 1110568], ["Metal Duster", 1110570], ["Iron Fist", 1110572], ["Death's Claws", 1110574], ["Crusher", 1110576], ["Bear Gloves S", 1110578], ["Demon Fist", 1110580], ["Flash Punch", 1110582], ["Omega Knuckles", 1110584], ["Sanction", 1110586], ["Vajra S", 1110588], ["Sabazios S", 1110590], ["Royal Touch", 1110592], ["Axe", 1110608], ["Felling Axe", 1110610], ["Battle Axe", 1110612], ["Enchanting Axe", 1110614], ["Bardiche", 1110616], ["Halberd", 1110618], ["Mega Axe", 1110620], ["Death Contract S", 1110622], ["Crescent Axe", 1110624], ["Great Axe", 1110626], ["Beheading Axe", 1110628], ["Ice Axe", 1110630], ["Tabar", 1110632], ["Gilgamesh Axe", 1110634], ["Celtis", 1110636], ["Amazon Axe", 1110638], ["Fleurs du Mal S", 1110640], ["Parashu", 1110642], ["Yo-Yo", 1110658], ["Spin Attacker", 1110660], ["Super Yo-Yo", 1110662], ["Pulsar", 1110664], ["Teguruma", 1110666], ["Metal Yo-Yo", 1110668], ["Orbiter", 1110670], ["Yo-2K", 1110672], ["Water Yo-Yo", 1110674], ["Comet Spiral", 1110676], ["Assassination Top", 1110678], ["Mantra Top", 1110680], ["Astro Bullet", 1110682], ["Blood Storm", 1110684], ["Singularity", 1110686], ["Mechanical Heart", 1110688], ["Forbidden Fruit", 1110690], ["Elpis", 1110692], ["Zweihander", 1110708], ["Flamberge", 1110710], ["Zanyouto", 1110712], ["Shadow Hunter", 1110714], ["Traffic Sign", 1110716], ["Demon Slayer", 1110718], ["Litania", 1110720], ["Annihilator", 1110722], ["Lifeless Slayer", 1110724], ["Gram", 1110726], ["Curtana", 1110728]]], ["Armor", [["Black Polo", 1111308], ["Neckerchief", 1111310], ["Tanktop", 1111312], ["Off-Shoulder Top", 1111314], ["Long Hoodie", 1111316], ["Biker Jacket", 1111318], ["Pink Dress", 1111320], ["Olive Jacket", 1111322], ["Silicone Armor", 1111324], ["Black Suit", 1111326], ["Padded Shirt", 1111348], ["Lynx Camo Vest", 1111350], ["Chain Vest", 1111352], ["Reckless Vest", 1111354], ["Army Vest", 1111356], ["Austere Haori", 1111358], ["Papal Robes", 1111360], ["Hope Shirt", 1111362], ["Ghillie Vest", 1111364], ["Egoist Shirt", 1111366], ["Silver Vest", 1111368], ["Soul Vest", 1111370], ["Silver Vest+", 1111372], ["Soul Vest+", 1111374], ["Shoulder Pads", 1111388], ["Burntech", 1111390], ["Survival Vest", 1111392], ["Cosmic Undershirt", 1111394], ["Motto Hoodie", 1111396], ["Plate Vest", 1111398], ["Retention Vest", 1111400], ["Athletic Shirt", 1111402], ["Saint's Tunic", 1111404], ["Fluted Guard", 1111406], ["Brave Waistcoat", 1111408], ["Mammoth Gown", 1111410], ["Karna's Robe", 1111412], ["Demon's Jacket", 1111414], ["Karna's Robe+", 1111416], ["Demon's Jacket+", 1111418], ["Battle Camisole", 1111428], ["Magic Camisole", 1111430], ["Robot Apron", 1111432], ["Lady's Dress", 1111434], ["Power Camisole", 1111436], ["Glaring Cape", 1111438], ["Thermo Dress", 1111440], ["Elysian Robe", 1111442], ["Dogwatch Kimono", 1111444], ["Rune Dress", 1111446], ["Kotodama Cape", 1111448], ["Titanium Corset", 1111450], ["Haten Robe", 1111452], ["Valkyrie Robe", 1111454], ["Titanium Corset+", 1111456], ["Haten Robe+", 1111458], ["Silk Scarf", 1111468], ["Cat Sweater", 1111470], ["Breeze Scarf", 1111472], ["Water Crown", 1111474], ["Cone Collar", 1111476], ["Camo Collar", 1111478], ["Sparkly Collar", 1111480], ["Morose Collar", 1111482], ["Resilient Scarf", 1111484], ["Just Collar", 1111486], ["Measuring Collar", 1111488], ["Sublime Collar", 1111490], ["Nekomata Coat", 1111492], ["Sublime Collar", 1111494], ["Nekomata Coat+", 1111496], ["Hacker Gear Mk. 1", 1111508], ["Hacker Gear Mk. 2", 1111510], ["Hacker Gear Mk. 3", 1111512], ["Hacker Gear Mk. 4", 1111514]]], ["Accessories", [["Hip Glasses", 1111708], ["Single Bangle", 1111710], ["Fanny Pack", 1111712], ["Sunglasses", 1111714], ["Silver Key Ring", 1111716], ["Modern Necklace", 1111718], ["Clover Bracelet", 1111720], ["Headphones", 1111722], ["Knee-High Boots", 1111726], ["Black Tie", 1111728], ["Breath Sash", 1111740], ["Stamina Sash", 1111742], ["Vitality Sash", 1111744], ["Vigor Sash", 1111746], ["Chakra Chocker", 1111748], ["Mind Choker", 1111750], ["Soul Choker", 1111752], ["Spirit Choker", 1111754], ["Power Anklet", 1111756], ["Muscle Anklet", 1111758], ["Berserk Anklet", 1111760], ["Hercules Anklet", 1111762], ["Atlas Anklet", 1111764], ["Magic Amulet", 1111766], ["Witch Amulet", 1111768], ["Druid Amulet", 1111770], ["Rune Amulet", 1111772], ["Wizard Amulet", 1111774], ["Enduring Belt", 1111776], ["Fortress Belt", 1111778], ["Armada Belt", 1111780], ["Gigas Belt", 1111782], ["Gaia Belt", 1111784], ["Army Socks", 1111786], ["Cheater Socks", 1111788], ["Sonic Socks", 1111790], ["Skanda Socks", 1111792], ["Lucky Charm", 1111794], ["Zodiac Charm", 1111796], ["Feng Shui Charm", 1111798], ["Tyche Charm", 1111800], ["Alluring Sticker", 1111802], ["Charming Sticker", 1111804], ["Idol Sticker", 1111806], ["Star Sticker", 1111808], ["Knight's Crest", 1111810], ["Roland Medal", 1111814], ["Glinting Monocle", 1111816], ["Wood Clappers", 1111818], ["Hot Water Pouch", 1111820], ["Rubber Gloves", 1111822], ["Shield Googles", 1111824], ["Notebook", 1111826], ["Sleepless Gem", 1111828], ["Wooden Clogs", 1111830], ["Calming Gem", 1111832], ["Brain Guard", 1111834], ["Rakshasa Belt", 1111836], ["Vajra Belt", 1111838], ["Skanda Belt", 1111840], ["Flame Ring", 1111842], ["Ignis Ring", 1111844], ["Ice Ring", 1111846], ["Glacier Ring", 1111848], ["Elec Ring", 1111850], ["Blitz Ring", 1111852], ["Wind Ring", 1111854], ["Cyclone Ring", 1111856], ["Atom Ring", 1111858], ["Shelter Ring", 1111860], ["Psychic Ring", 1111862], ["Parapsy Ring", 1111864], ["Shoten Ring", 1111866], ["Nirvana Ring", 1111868], ["Midnight Ring", 1111870], ["Druj Ring", 1111872], ["Spirit Belt", 1111874], ["Hachiman Belt", 1111876], ["Red Band", 1111880], ["Blue Band", 1111882], ["Green Band", 1111884], ["Yellow Band", 1111886], ["Star Band", 1111888], ["Mind Band", 1111890], ["White Band", 1111892], ["Black Band", 1111894], ["Omnipotent Orb", 1111900], ["Expedite Ring", 1111902], ["Gun Band", 1111910], ["Felicitas Locket", 1111912], ["Imish Corsage", 1111914], ["Grand Crystal", 1111916], ["Burst Emblem", 1111918], ["Steel Brooch", 1111920], ["Crimson Brooch", 1111922], ["Sky Blue Brooch", 1111924], ["Emerald Brooch", 1111926], ["Sunshine Brooch", 1111928], ["Meteor Brooch", 1111930], ["Circle Brooch", 1111932], ["Light Brooch", 1111934], ["Dark Brooch", 1111936], ["Panacea Tiara", 1111938], ["Deus Feather", 1111940], ["Life Pocketbook", 1111942], ["Wing Sock", 1111948], ["Guard Charm", 1111950], ["Victory Charm", 1112008], ["New Driver Sticker", 1112010], ["Fortune Bell", 1112012], ["Chazukemaru Charm", 1112014], ["Masamune Patch", 1112016], ["Coral Necklace", 1112020], ["Comedian Strap", 1112026], ["Takoyaki Keychain", 1112028], ["Billiken Statue", 1112030], ["Travel Game Set", 1112040], ["1:20 Candlecutter", 1112042], ["Salvia Charm", 1112044], ["Seashell Necklace", 1112046], ["Featherman Mask", 1112048], ["Phantom Scarf", 1112050], ["Ann's Bracelet", 1112052], ["Filled Sketchbook", 1112054], ["Phantom Keychain", 1112056], ["Futaba's Charm", 1112058], ["Baton Keychain", 1112060], ["Custom Gloves", 1112062], ["Haru's Teaspoon", 1112064]]], ["Consumables", [["Adhesive Bandage", 1112068], ["Quickfix a", 1112070], ["Quickfix Z", 1112072], ["Medicine", 1112074], ["Niuhuang Dan", 1112076], ["Power Incense", 1112088], ["Magic Incense", 1112090], ["Guard Incense", 1112092], ["Speed Incense", 1112094], ["Luck Incense", 1112096], ["HP Incense", 1112098], ["SP Incense", 1112100], ["Devil Fruit", 1112108], ["Life Stone", 1112110], ["Bead", 1112112], ["Bead Chain", 1112114], ["Soul Drop", 1112128], ["Snuff Soul", 1112130], ["Chewing Soul", 1112132], ["Soul Food", 1112134], ["Soma", 1112136], ["Revival Bead", 1112148], ["Balm of Life", 1112150], ["Rescue Pill", 1112152], ["Resuscitation Pill", 1112154], ["Hot and Sour Tea", 1112168], ["Super Jolt", 1112170], ["Mental Floss", 1112172], ["Donut-Worry", 1112174], ["Soothing Towel", 1112176], ["Wide Eye Drops", 1112178], ["Repentance Ashes", 1112180], ["Hiranya", 1112182], ["Amrita Soda", 1112184], ["Purifying Ash", 1112208], ["Mega Purifying Ash", 1112210], ["Second Maid", 1112248], ["Joylent", 1112250], ["Muscle Tea", 1112252], ["Oh! Shiruko", 1112254], ["Creature", 1112256], ["Moronamin G", 1112258], ["Earl Green", 1112260], ["Manta", 1112262], ["Arginade", 1112264], ["Water of Rebirth", 1112266], ["Dr. Salt NEO", 1112268], ["1UP", 1112270], ["Utagawa Water", 1112272], ["Utagawa Soda", 1112274], ["Chunky Potage", 1112276], ["Starvicks", 1112278], ["Nastea", 1112280], ["Ultimate Amazake", 1112282], ["Zunda Ramune", 1112284], ["Gyutan Soda", 1112286], ["Alien Brand Jelly", 1112288], ["Sepia Shock", 1112290], ["Oh My Orange", 1112292], ["Okinawa Kaabuchi", 1112294], ["Chilly Candy", 1112296], ["Goripeshi", 1112298], ["Leblanc Coffee", 1112308], ["Gyutan Stew", 1112310], ["Salmon Bowl", 1112312], ["Leblanc Curry", 1112314], ["Miso Ramen", 1112316], ["Jingisukan", 1112318], ["Seafood Bowl", 1112320], ["Okinawa Soba", 1112322], ["Kyoto Curry", 1112324], ["Goya Chanpuru", 1112326], ["Goat Soup", 1112328], ["Churrasco", 1112330], ["Obanzai", 1112332], ["Okonomiyaki", 1112334], ["Crab Hot Pot", 1112336], ["Osaka Sushi", 1112338], ["Kushikatsu", 1112340], ["Master Coffee", 1112342], ["Master Curry", 1112346], ["Select Coffee Beans", 1112408], ["Salmon", 1112410], ["Gyutan", 1112412], ["Carrot", 1112414], ["Onion", 1112416], ["Pork", 1112418], ["Rice", 1112420], ["Flour", 1112422], ["Miso", 1112424], ["Lamb Meat", 1112426], ["Cabbage", 1112428], ["Tuna", 1112430], ["Egg", 1112432], ["Beef", 1112434], ["Cooking Awamori", 1112436], ["Goya", 1112438], ["Tofu", 1112440], ["Goat Meat", 1112442], ["Kamo-Nasu Eggplant", 1112444], ["Crab", 1112446], ["Squid Paradise", 1112508], ["Mixed Nuts", 1112510], ["Big Bang Burger", 1112528], ["Saturn Fries", 1112530], ["Venus Salad", 1112532], ["Karaage King", 1112538], ["Jagariko", 1112540], ["Foreign Nikuman", 1112542], ["Gyutan Bento", 1112550], ["Zunda Mochi", 1112558], ["Zunda Shake", 1112560], ["Zunda Daifuku", 1112562], ["Hot Spots!: Sendai", 1112590], ["Caffe Latte", 1112598], ["Honey Toast", 1112600], ["Gyutan Ice Cream", 1112604], ["Bamboo Monaka", 1112608], ["Bamboo Yokan", 1112610], ["Gyutan Burger", 1112618], ["Jingisucaramel", 1112628], ["Sushi Box", 1112640], ["Grainy Sea Urchin", 1112642], ["Ika-somen", 1112644], ["Cod-Liver Oil Candy", 1112658], ["Suppon Drink", 1112660], ["Steam Eye Patch", 1112662], ["Soul Jelly", 1112664], ["Masquerade Parfait", 1112678], ["Reunion Parfait", 1112680], ["Shikuwasa Soda", 1112698], ["Guava Juice", 1112700], ["Packed Yakisoba", 1112702], ["Whole Watermelon", 1112704], ["Hot Spots!: Okinawa", 1112720], ["Chinsuko", 1112724], ["Sata Andagi", 1112728], ["Blue Chestnut Tart", 1112730], ["Uchina Bento", 1112738], ["Pork/Egg Onigiri", 1112742], ["4 Piece Takoyaki", 1112748], ["6 Piece Takoyaki", 1112750], ["Beef Katsu", 1112770], ["Red Ginger Katsu", 1112772], ["Negiyaki", 1112780], ["Hot Spots!: Osaka", 1112798], ["773's Pork Bun", 1112800], ["Morozeff's Flan", 1112802], ["Grilled Crab Miso", 1112820], ["Grilled Corn", 1112828], ["Boiled Corn", 1112830], ["Wow! Grilled Corn", 1112832], ["Okapi Guarana", 1112838], ["Brotinoporin", 1112840], ["Bear Caution Sticker", 1112842], ["Lavender Potpourri", 1112844], ["Strawberry Gelato", 1112858], ["Banana Gelato", 1112860], ["Expired Perfume", 1112870], ["Yomoginotsuki", 1112878], ["Walnut Yubeshi", 1112880], ["Zunda Dumpling", 1112888], ["Sesame Dumpling", 1112890], ["Sasa-Kamaboko", 1112892], ["Blowfish Sashimi", 1112898], ["Blowfish Skin Snack", 1112900], ["Starry Vanilla Roll", 1112908], ["Dark Choco Matter", 1112910], ["Chilled Pineapple", 1112918], ["Chocolate Banana", 1112930], ["Go Go Curry", 1112936], ["Go Go Hayashi Rice", 1112938], ["5 Piece Yakitori", 1112946], ["Grilled Rice Ball", 1112956], ["Scallop Katsu", 1112966], ["Shrimp Katsu", 1112968], ["Pork Katsu", 1112976], ["Co-Co Pudding", 1112986], ["Stomachache Candy", 1112996], ["Takeout Gyoza", 1113016], ["Nan-burger Bento", 1113026], ["Hamburg Bento", 1113028], ["Espresso", 1113046], ["Co-Co", 1113048], ["Lucky Takoyaki", 1113308], ["Candy", 1113310], ["Want-Be-Gone", 1113312], ["Oroaid", 1113314], ["Rock Salt", 1113318], ["Mootiful Zunda Soda", 1113320], ["Primordial Soup", 1113322], ["Grilled Raw Corn", 1113324]]], ["Recipes", [["Obanzai Recipe", 1112370], ["Kyoto Curry Recipe", 1112372], ["Master Curry Recipe", 1112374], ["Gyutan Stew Recipe", 1112376], ["Salmon Bowl Recipe", 1112378], ["Jingisukan Recipe", 1112380], ["Seafood Bowl Recipe", 1112382], ["Miso Ramen Recipe", 1112384], ["Okinawa Soba Recipe", 1112386], ["Goya Chanpuru Recipe", 1112388], ["Goat Soup Recipe", 1112390], ["Kushikatsu Recipe", 1112392], ["Okonomiyaki Recipe", 1112394], ["Crab Hot Pot Recipe", 1112396], ["Osaka Sushi Recipe", 1112398], ["Master Coffee Recipe", 1112400], ["Churrasco Recipe", 1112402]]], ["Cash materials", [["Skull Keychain", 1112868], ["Mossy Mothman", 1112872], ["Dirty Phone Case", 1113068], ["Shiny Mini Bag", 1113070], ["Cute Wallet", 1113074], ["Stopped Watch", 1113076], ["Rusty Necklace", 1113080], ["Lovely Empty Bottle", 1113084], ["Sandy Doll", 1113086], ["Butterfly Fan", 1113090], ["Elegant Paper Crane", 1113096], ["Sharp Fork", 1113100], ["Frozen Spoon", 1113102], ["Flowery Notebook", 1113106], ["Pretty Kaleidoscope", 1113112], ["Bent Drain Pipe", 1113116], ["Electrical Connector", 1113122], ["Motherboard", 1113128], ["Festival Lantern", 1113132], ["Red Lantern", 1113138], ["Scarlet Haori", 1113144], ["Pretty Megaphone", 1113148], ["Belled Collar", 1113150], ["Golden Cat Statue", 1113154], ["Forgotten Ring", 1113160], ["Pearl Bracelet", 1113162], ["White Sunglasses", 1113164], ["Flaxen Umbrella", 1113166], ["Corsage Mask", 1113170], ["Sword Stick", 1113176], ["Black Clutch Bag", 1113180], ["Rainbow Penlight", 1113182], ["Old Projector", 1113186], ["Skinny Golf Club", 1113192], ["Chipped Microchip", 1113228], ["Strange Circuit", 1113232], ["Integrated Circuit", 1113236], ["Strange Disc", 1113240], ["Suspicious Text Data", 1113244], ["Vague File List", 1113248], ["Odd Report", 1113250], ["Illegible Document", 1113252], ["Unnatural Sample", 1113256], ["Pretty Seashell", 1113328], ["Sea Glass", 1113330], ["Natural Pearl", 1113332]]], ["Skill cards", [["Lunge", 1114068], ["Assault Dive", 1114070], ["Megaton Raid", 1114072], ["God's Hand", 1114074], ["Cleave", 1114076], ["Giant Slice", 1114078], ["Brave Blade", 1114080], ["Sword Dance", 1114082], ["Vajra Blast", 1114084], ["Vorpal Blade", 1114086], ["Vicious Strike", 1114088], ["Heat Wave", 1114090], ["Gigantomachia", 1114092], ["Rampage", 1114094], ["Swift Strike", 1114096], ["Deathbound", 1114098], ["Agneyastra", 1114100], ["Double Fangs", 1114102], ["Tempest Slash", 1114104], ["Myriad Slashes", 1114106], ["Sledgehammer", 1114108], ["Terror Claw", 1114110], ["Headbutt", 1114112], ["Dream Needle", 1114114], ["Hysterical Slap", 1114116], ["Brain Shake", 1114118], ["Flash Bomb", 1114120], ["Bloodbath", 1114122], ["Memory Rush", 1114124], ["Dormin Rush", 1114126], ["Oni-Kagura", 1114128], ["Brain Buster", 1114130], ["Snap", 1114132], ["One-Shot Kill", 1114134], ["Triple Down", 1114136], ["Riot Gun", 1114138], ["Agi", 1114140], ["Agilao", 1114142], ["Agidyne ", 1114144], ["Inferno", 1114146], ["Maragi", 1114148], ["Maragion", 1114150], ["Maragidyne", 1114152], ["Blazing Hell", 1114154], ["Bufu", 1114156], ["Bufula", 1114158], ["Bufudyne", 1114160], ["Diamond Dust", 1114162], ["Mabufu", 1114164], ["Mabufula", 1114166], ["Mabufudyne", 1114168], ["Ice Age", 1114170], ["Zio", 1114172], ["Zionga", 1114174], ["Ziodyne", 1114176], ["Thunder Reign", 1114178], ["Mazio", 1114180], ["Mazionga", 1114182], ["Maziodyne", 1114184], ["Wild Thunder", 1114186], ["Garu", 1114188], ["Garula", 1114190], ["Garudyne", 1114192], ["Panta Rhei", 1114194], ["Magaru", 1114196], ["Magarula", 1114198], ["Magarudyna", 1114200], ["Vacuum Wave", 1114202], ["Psi", 1114204], ["Psio", 1114206], ["Psiodyne", 1114208], ["Psycho Force", 1114210], ["Mapsi", 1114212], ["Mapsio", 1114214], ["Mapsiodyne", 1114216], ["Psycho Blast", 1114218], ["Frei", 1114220], ["Freila", 1114222], ["Freidyne", 1114224], ["Atomic Flare", 1114226], ["Mafrei", 1114228], ["Mafreila", 1114230], ["Mafreidyne", 1114232], ["Cosmic Flare", 1114234], ["Kouha", 1114236], ["Kouga", 1114238], ["Kougaon", 1114240], ["Makouha", 1114242], ["Makouga", 1114244], ["Makougaon", 1114246], ["Hama", 1114248], ["Hamaon", 1114250], ["Mahama", 1114252], ["Mahamaon", 1114254], ["Eiha", 1114256], ["Eiga", 1114258], ["Eigaon", 1114260], ["Maeiha", 1114262], ["Maeiga", 1114264], ["Maeigaon", 1114266], ["Mudo", 1114268], ["Mudoon", 1114270], ["Mamudo", 1114272], ["Mamudoon", 1114274], ["Life Drain", 1114276], ["Megido", 1114278], ["Megidola", 1114280], ["Megidolaon", 1114282], ["Dazzler", 1114284], ["Evil Touch", 1114286], ["Makajama", 1114288], ["Dormina", 1114290], ["Taunt", 1114292], ["Marin Karin", 1114294], ["Nocturnal Flash", 1114296], ["Evil Smile", 1114298], ["Makajamaon", 1114300], ["Lullaby", 1114302], ["Wage War", 1114304], ["Brain Jack", 1114306], ["Dia", 1114308], ["Diarama", 1114310], ["Diarahan", 1114312], ["Media", 1114314], ["Mediarama", 1114316], ["Mediarahan", 1114318], ["Recarm", 1114320], ["Samarecarm", 1114322], ["Amrita Drop", 1114324], ["Amrita Shower", 1114332], ["Salvation", 1114340], ["Tarukaja", 1114342], ["Rakukaja", 1114344], ["Sukukaja", 1114346], ["Heat Riser", 1114348], ["Matarukaja", 1114350], ["Marakukaja", 1114352], ["Masukukaja", 1114354], ["Charge", 1114356], ["Concentrate", 1114358], ["Tarunda", 1114360], ["Rakunda", 1114362], ["Sukunda", 1114364], ["Debilitate", 1114366], ["Matarunda", 1114368], ["Marakunda", 1114370], ["Masukunda", 1114372], ["Dekunda", 1114374], ["Dekaja", 1114376], ["Tetraja", 1114378], ["Resist Phys", 1114380], ["Resist Fire", 1114382], ["Null Fire", 1114384], ["Drain Fire", 1114386], ["Resist Ice", 1114388], ["Null Ice", 1114390], ["Drain Ice", 1114392], ["Resist Wind", 1114394], ["Null Wind", 1114396], ["Drain Wind", 1114398], ["Resist Elec", 1114400], ["Null Elec", 1114402], ["Drain Elec", 1114404], ["Resist Psy", 1114406], ["Null Psy", 1114408], ["Drain Psy", 1114410], ["Resist Nuke", 1114412], ["Null Nuke", 1114414], ["Drain Nuke", 1114416], ["Resist Bless", 1114418], ["Null Bless", 1114420], ["Drain Bless", 1114422], ["Resist Curse", 1114424], ["Null Curse", 1114426], ["Drain Curse", 1114428], ["Fortify Spirit", 1114430], ["Null Dizzy", 1114432], ["Null Fear", 1114434], ["Null Forget", 1114436], ["Null Sleep", 1114438], ["Null Rage", 1114440], ["Null Brainwash", 1114442], ["Dodge Phys", 1114444], ["Evade Phys", 1114446], ["Dodge Fire", 1114448], ["Evade Fire", 1114450], ["Dodge Ice", 1114452], ["Evade Ice", 1114454], ["Dodge Wind", 1114456], ["Evade Wind", 1114458], ["Dodge Elec", 1114460], ["Evade Elec", 1114462], ["Dodge Psy", 1114464], ["Evade Psy", 1114466], ["Dodge Nuke", 1114468], ["Evade Nuke", 1114470], ["Dodge Bless", 1114472], ["Evade Bless", 1114474], ["Dodge Curse", 1114476], ["Evade Curse", 1114478], ["Angelic Grace", 1114480], ["Gun Boost", 1114482], ["Gun Amp", 1114484], ["Fire Boost", 1114486], ["Fire Amp", 1114488], ["Ice Boost", 1114490], ["Ice Amp", 1114492], ["Wind Boost", 1114494], ["Wind Amp", 1114496], ["Elec Boost", 1114498], ["Elec Amp", 1114500], ["Psy Boost", 1114502], ["Psy Amp", 1114504], ["Nuke Boost", 1114506], ["Nuke Amp", 1114508], ["Bless Boost", 1114510], ["Bless Amp", 1114512], ["Curse Boost", 1114514], ["Curse Amp", 1114516], ["Divine Grace", 1114518], ["Spell Master", 1114520], ["Hama Boost", 1114522], ["Mudo Boost", 1114524], ["Burn Boost", 1114526], ["Freeze Boost", 1114528], ["Shock Boost", 1114530], ["Dizzy Boost", 1114532], ["Fear Boost", 1114534], ["Forget Boost", 1114536], ["Sleep Boost", 1114538], ["Rage Boost", 1114540], ["Brainwash Boost", 1114542], ["Ailment Boost", 1114544], ["Firm Stance", 1114546], ["Attack Master", 1114552], ["Defense Master", 1114554], ["Speed Master", 1114556], ["Regenerate 1", 1114558], ["Regenerate 2", 1114560], ["Regenerate 3", 1114562], ["Endure", 1114564], ["Enduring Soul", 1114566], ["Survival Trick", 1114568], ["Rebel Soul", 1114574], ["Knockdown Style", 1114576], ["Soul Thief", 1114578], ["Technical Adept", 1114580], ["Technical High", 1114582]]], ["Persona stock", [["Slot 1", 1098012], ["Slot 2", 1098014], ["Slot 3", 1098016], ["Slot 4", 1098018], ["Slot 5", 1098020], ["Slot 6", 1098022], ["Slot 7", 1098024], ["Slot 8", 1098026], ["Slot 9", 1098028], ["Slot 10", 1098030]]], ["Character EXP", [["Protagonist", 1083032], ["Ryuji", 1083160], ["Morgana", 1083288], ["Ann", 1083416], ["Yusuke", 1083544], ["Makoto", 1083672], ["Haru", 1083800], ["Futaba", 1083928], ["Sophia", 1084056], ["Zenkichi", 1084184]]]], PIDS = { "0": "Arsene", "1": "Capain Kidd", "2": "Zorro", "3": "Carman", "4": "Goemon", "5": "Johanna", "6": "Milady", "7": "Necronomicon", "8": "Pandora", "9": "Valjean", "10": "Pithos", "11": "Jack-O-Lantern", "12": "Pixie", "13": "Bicorn", "14": "Silky", "15": "Succubus", "16": "Mokoi", "17": "Andras", "18": "Archangel", "19": "Berith", "20": "Slime", "21": "High Pixie", "22": "Eligor", "23": "Orthrus", "24": "Lamia", "25": "Pisaca", "26": "Jack Frost", "27": "Setanta", "28": "Principality", "29": "Lilim", "30": "Mothman", "31": "Kaiwan", "32": "Mithras", "33": "Shiisaa", "34": "Black Ooze", "35": "Arahabaki", "36": "Legion", "37": "Hecatoncheires", "38": "Neko Shogun", "39": "Kikuri-Hime", "40": "Okuninushi", "41": "Koppa Tengu", "42": "Kurama Tengu", "43": "Valkyrie", "44": "Fortuna", "45": "Naga", "46": "Norn", "47": "Genesha", "48": "Raja Naga", "49": "Sarasvati", "50": "Thor", "51": "Bugs", "52": "Lilith", "53": "Nebiros", "54": "Mothman", "55": "Abaddon", "56": "Yatagarasu", "57": "Forneus", "58": "Dominion", "59": "Kali", "60": "Metatron", "61": "Seth", "62": "Cerberus", "63": "King Frost", "64": "Black Frost", "65": "Siegfried", "66": "Mara", "67": "Hua Po", "68": "Ame-no-Uzume", "69": "Mitra", "70": "Unicorn", "71": "Queen Mab", "72": "Trumpeter", "73": "Cu Chulainn", "74": "Alice", "75": "Yoshitsune", "76": "Lucifer" };
+    const PER = "Persona stock";
+    const LV = "Character EXP";
+    const INV_CATS = CATS.filter(([label]) => label !== PER && label !== LV);
+    const ALL_ITEMS = INV_CATS.flatMap(([cat, items]) => items.map(([name, o]) => [name, o, cat]));
+    const TABS = [...INV_CATS.map(([label, items]) => [label, items]), ["All items", ALL_ITEMS]];
+    const EXP_ITEMS = CATS.find(([label]) => label === LV)[1];
+    const PER_ITEMS = CATS.find(([label]) => label === PER)[1];
+
+    TABS.forEach(([label, items], i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", i === activeCat);
+      const txt = document.createTextNode(label);
+      const cnt = document.createElement("span");
+      cnt.className = "tab-count";
+      cnt.textContent = `(${items.length})`;
+      const dirty = document.createElement("span");
+      dirty.className = "tab-dirty";
+      dirty.hidden = true;
+      b.append(txt, cnt, dirty);
+      b.onclick = () => {
+        activeCat = i;
+        renderInventory();
+      };
+      $("tabs").append(b);
+    });
+
+    function mark(l, o, wide, exp) {
+      const s = exp ? o - 8 : o;
+      const n = exp ? 4 : wide ? 2 : 1;
+      l.classList.toggle("changed", diffBytes(s, n));
+    }
+
+    function countSlotChanges(s) {
+      let n = 0;
+      for (const k in NUM) if (diffBytes(off(NUM[k], s), 4)) n++;
+      for (const k in NAME) if (diffBytes(off(NAME[k], s), 33)) n++;
+      for (const [, o] of EXP_ITEMS) if (diffBytes(off(o, s) - 8, 4)) n++;
+      for (const [, o] of PER_ITEMS) if (diffBytes(off(o, s), 2)) n++;
+      for (const [, o] of ALL_ITEMS) if (diffBytes(off(o, s), 1)) n++;
+      return n;
+    }
+
+    function refreshMeta() {
+      if (!data || !base) return;
+      let total = 0;
+      [...$("slots").children].forEach((btn, i) => {
+        const n = i + 1;
+        const c = countSlotChanges(n);
+        total += c;
+        btn.setAttribute("aria-checked", n === slot);
+        btn.classList.toggle("has-changes", c > 0);
+        const first = readName(NAME.first, n);
+        const nm = btn.querySelector(".slot-name");
+        nm.textContent = first || "Empty";
+        btn.classList.toggle("is-empty", !first);
+      });
+
+      const badge = $("changes");
+      badge.hidden = total === 0;
+      badge.textContent = `${total} unsaved change${total === 1 ? "" : "s"}`;
+
+      [...$("tabs").children].forEach((btn, i) => {
+        btn.setAttribute("aria-selected", i === activeCat);
+        const items = TABS[i][1];
+        let c = 0;
+        for (const [, o] of items) {
+          if (diffBytes(off(o), 1)) c++;
+        }
+        const dirty = btn.querySelector(".tab-dirty");
+        dirty.hidden = c === 0;
+        dirty.textContent = c;
+      });
+    }
+
+    function renderCharacters() {
+      $("exp-list").replaceChildren(...EXP_ITEMS.map(([name, o]) => {
+        const l = document.createElement("label");
+        l.className = "edit-row";
+        const span = document.createElement("span");
+        span.className = "row-label";
+        span.textContent = name;
+
+        const p = off(o);
+        const lv = document.createElement("span");
+        lv.className = "lv-badge";
+        lv.textContent = `Lv.${data[p]}`;
+        span.append(lv);
+
+        const c = document.createElement("input");
+        c.type = "number";
+        c.min = 0;
+        c.max = 99999999;
+        c.value = view.getUint32(p - 8, true);
+        c.onchange = () => {
+          const v = Number(c.value);
+          if (c.value === "" || !Number.isInteger(v) || v < 0 || v > 99999999) {
+            c.value = view.getUint32(p - 8, true);
+            return say(`${name}: use a whole number from 0 to 99,999,999.`);
+          }
+          view.setUint32(p - 8, v, true);
+          say("");
+          mark(l, p, false, true);
+          refreshMeta();
+        };
+
+        l.append(span, c);
+        mark(l, p, false, true);
+        return l;
+      }));
+    }
+
+    function renderPersonas() {
+      $("per-list").replaceChildren(...PER_ITEMS.map(([name, o]) => {
+        const l = document.createElement("label");
+        l.className = "edit-row";
+        const span = document.createElement("span");
+        span.className = "row-label";
+        span.textContent = name;
+
+        const p = off(o);
+        const cur = view.getUint16(p, true);
+        const c = document.createElement("select");
+        for (const [id, n] of Object.entries(PIDS)) {
+          c.add(new Option(n, id));
+        }
+        if (!(cur in PIDS)) {
+          c.add(new Option("Empty or unknown (" + cur + ")", cur));
+        }
+        c.value = cur;
+        c.onchange = () => {
+          view.setUint16(p, +c.value, true);
+          say("");
+          mark(l, p, true, false);
+          refreshMeta();
+        };
+
+        l.append(span, c);
+        mark(l, p, true, false);
+        return l;
+      }));
+    }
+
+    function renderInventory() {
+      const [label, items] = TABS[activeCat];
+      const showCat = label === "All items";
+
+      $("list").replaceChildren(...items.map(([name, o, cat]) => {
+        const l = document.createElement("label");
+        l.className = "inv-row";
+        const span = document.createElement("span");
+        span.className = "row-label";
+        span.textContent = name;
+        if (showCat) {
+          const tag = document.createElement("span");
+          tag.className = "cat-tag";
+          tag.textContent = cat;
+          span.append(tag);
+        }
+
+        const p = off(o);
+        const c = document.createElement("input");
+        c.type = "number";
+        c.min = 0;
+        c.max = 99;
+        c.value = data[p];
+        c.onchange = () => {
+          const v = Number(c.value);
+          if (c.value === "" || !Number.isInteger(v) || v < 0 || v > 99) {
+            c.value = data[p];
+            return say(`${name}: use a whole number from 0 to 99.`);
+          }
+          data[p] = v;
+          say("");
+          mark(l, p, false, false);
+          refreshMeta();
+        };
+
+        l.append(span, c);
+        l.dataset.search = `${name} ${cat || ""}`.toLowerCase();
+        mark(l, p, false, false);
+        return l;
+      }));
+
+      refreshMeta();
+      filter();
+    }
+
+    function filter() {
+      const q = $("find").value.trim().toLowerCase();
+      const own = $("owned").checked;
+      const children = $("list").children;
+      let shown = 0;
+
+      for (const l of children) {
+        const match = (!q || l.dataset.search.includes(q)) && (!own || l.lastChild.value !== "0");
+        l.hidden = !match;
+        if (match) shown++;
+      }
+
+      $("inv-count").textContent = `Showing ${shown} of ${children.length}`;
+      $("max").textContent = shown ? `Set ${shown} shown to 99` : "Set shown to 99";
+      $("max").disabled = shown === 0;
+
+      const hint = $("empty-hint");
+      if (shown === 0 && (q || own)) {
+        const [label] = TABS[activeCat];
+        const allIdx = TABS.length - 1;
+        if (activeCat !== allIdx) {
+          let elsewhere = 0;
+          for (const [name, o, cat] of ALL_ITEMS) {
+            const okText = !q || `${name} ${cat}`.toLowerCase().includes(q);
+            const okOwn = !own || data[off(o)] !== 0;
+            if (okText && okOwn) elsewhere++;
+          }
+          if (elsewhere > 0) {
+            hint.replaceChildren(
+              document.createTextNode(`No matches in ${label}. `)
+            );
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.textContent = `Show ${elsewhere} match${elsewhere === 1 ? "" : "es"} in All items`;
+            btn.onclick = () => {
+              activeCat = allIdx;
+              renderInventory();
+            };
+            hint.append(btn);
+            hint.hidden = false;
+            return;
+          }
+        }
+        hint.textContent = own && !q
+          ? "No owned items in this list."
+          : `No items match "${$("find").value.trim()}".`;
+        hint.hidden = false;
+      } else {
+        hint.hidden = true;
+      }
+    }
+
+    $("find").oninput = $("owned").onchange = filter;
+    $("max").onclick = () => {
+      for (const l of $("list").children) {
+        if (!l.hidden) {
+          l.lastChild.value = 99;
+          l.lastChild.onchange();
+        }
+      }
+      filter();
+    };
+
+    function crc(a) {
+      let c = ~0;
+      for (let i = 0; i < a.length; i++) {
+        c = T[(c ^ a[i]) & 255] ^ (c >>> 8);
+      }
+      return ~c >>> 0;
+    }
+
+    const T = Array.from({ length: 256 }, (_, n) => {
+      for (let k = 0; k < 8; k++) {
+        n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1;
+      }
+      return n >>> 0;
+    });
+
+    function zip(files) {
+      const parts = [];
+      const dir = [];
+      let pos = 0;
+
+      const rec = (len, fields) => {
+        const b = new Uint8Array(len);
+        const v = new DataView(b.buffer);
+        for (const [o, s, x] of fields) {
+          s == 2
+            ? v.setUint16(o, x, true)
+            : v.setUint32(o, x, true);
+        }
+        return b;
+      };
+
+      for (const [name, d] of files) {
+        const n = new TextEncoder().encode(name);
+        const c = crc(d);
+        const L = d.length;
+        parts.push(
+          rec(30, [
+            [0, 4, 0x04034b50],
+            [4, 2, 20],
+            [12, 2, 33],
+            [14, 4, c],
+            [18, 4, L],
+            [22, 4, L],
+            [26, 2, n.length],
+          ]),
+          n,
+          d
+        );
+        dir.push(
+          rec(46, [
+            [0, 4, 0x02014b50],
+            [4, 2, 20],
+            [6, 2, 20],
+            [14, 2, 33],
+            [16, 4, c],
+            [20, 4, L],
+            [24, 4, L],
+            [28, 2, n.length],
+            [42, 4, pos],
+          ]),
+          n
+        );
+        pos += 30 + n.length + L;
+      }
+
+      const ds = dir.reduce((s, x) => s + x.length, 0);
+      return new Blob([
+        ...parts,
+        ...dir,
+        rec(22, [
+          [0, 4, 0x06054b50],
+          [8, 2, files.length],
+          [10, 2, files.length],
+          [12, 4, ds],
+          [16, 4, pos],
+        ]),
+      ], { type: "application/zip" });
+    }
+
+    $("dl").onclick = () => {
+      if (!store()) return;
+
+      const out = data.slice();
+      if (wasEnc) crypt(out, key);
+      try {
+        const blob = zip([
+          ["SAVEDATA.BIN", out],
+          ["original/SAVEDATA.BIN", orig],
+        ]);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "p5s-edited-save.zip";
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        say("Download started: p5s-edited-save.zip");
+      } catch (e) {
+        say("The download failed. Try again.");
+      }
+    };
+  </script>
+</body>
+
+</html>
