@@ -12,7 +12,8 @@
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#8f0e1f" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#111114" media="(prefers-color-scheme: dark)">
-  <!-- When deployed to a live URL, add <link rel="canonical" href="YOUR_URL">, og:url, and og:image here. -->
+  <link rel="canonical" href="https://bitaxura.github.io/P5S-Save-Editor/">
+  <meta property="og:url" content="https://bitaxura.github.io/P5S-Save-Editor/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Persona 5 Strikers PC Save Editor">
   <meta property="og:locale" content="en_US">
@@ -32,6 +33,7 @@
         {
           "@type": "WebApplication",
           "name": "Persona 5 Strikers PC Save Editor",
+          "url": "https://bitaxura.github.io/P5S-Save-Editor/",
           "description": "Free browser-based save editor for the Steam PC version of Persona 5 Strikers. Open SAVEDATA.BIN locally to edit yen, Persona Points, BOND points, protagonist name, character EXP, Persona stock, weapons, armor, accessories, consumables, recipes, cash materials, and skill cards in save slots 1 to 9.",
           "applicationCategory": "UtilitiesApplication",
           "operatingSystem": "Any (modern web browser)",
@@ -812,7 +814,7 @@
       margin: 0;
     }
 
-    details.fold > summary {
+    details.fold>summary {
       list-style: none;
       display: flex;
       flex-wrap: wrap;
@@ -823,15 +825,15 @@
       user-select: none;
     }
 
-    details.fold > summary::-webkit-details-marker {
+    details.fold>summary::-webkit-details-marker {
       display: none;
     }
 
-    details.fold > summary:hover h2 {
+    details.fold>summary:hover h2 {
       color: var(--accent-bar);
     }
 
-    details.fold[open] > summary {
+    details.fold[open]>summary {
       margin-bottom: 0.75rem;
       padding-bottom: 0.45rem;
       border-bottom: 2px solid var(--border-subtle);
@@ -858,7 +860,7 @@
       flex: none;
     }
 
-    details.fold[open] > summary .sum-right::after {
+    details.fold[open]>summary .sum-right::after {
       content: "−";
       background: var(--active-bg);
       border-color: var(--active-bg);
@@ -1008,7 +1010,8 @@
           </li>
           <li>
             <strong>Gear &amp; Inventory</strong>
-            <span>Set quantities (0–99) for weapons, armor, accessories, consumables, recipes, and cash materials.</span>
+            <span>Set quantities (0–99) for weapons, armor, accessories, consumables, recipes, and cash
+              materials.</span>
           </li>
           <li>
             <strong>Skill Cards</strong>
@@ -1069,7 +1072,8 @@
                 <span class="meta">0 to 99,999,999</span>
               </span>
             </summary>
-            <p class="note">Raise a character’s total EXP, then win a battle so the game can level them up. Experimental:
+            <p class="note">Raise a character’s total EXP, then win a battle so the game can level them up.
+              Experimental:
               try a small increase first.</p>
             <div id="exp-list" class="edit-list"></div>
           </details>
@@ -1133,13 +1137,16 @@
           <article class="faq-item">
             <h3>Where is the Persona 5 Strikers PC save file located?</h3>
             <p>On Windows, Steam stores your save at
-              <code>%APPDATA%\SEGA\Steam\P5S\&lt;folder number&gt;\SAVEDATA.BIN</code>. Close Persona 5 Strikers and back
-              up that file before editing.</p>
+              <code>%APPDATA%\SEGA\Steam\P5S\&lt;folder number&gt;\SAVEDATA.BIN</code>. Close Persona 5 Strikers and
+              back
+              up that file before editing.
+            </p>
           </article>
           <article class="faq-item">
             <h3>What is the Steam folder number (account ID)?</h3>
             <p>It is the numeric folder name directly inside <code>%APPDATA%\SEGA\Steam\P5S\</code> that contains your
-              <code>SAVEDATA.BIN</code>. The editor uses that number to decrypt and re-encrypt your Steam save file.</p>
+              <code>SAVEDATA.BIN</code>. The editor uses that number to decrypt and re-encrypt your Steam save file.
+            </p>
           </article>
           <article class="faq-item">
             <h3>Is my SAVEDATA.BIN uploaded to a server?</h3>
@@ -1156,7 +1163,8 @@
             <h3>How do I use the edited save file?</h3>
             <p>Click <strong>Download edited save</strong> to get <code>p5s-edited-save.zip</code>. Extract the edited
               <code>SAVEDATA.BIN</code> and replace the one in your P5S save folder. Keep the untouched copy inside the
-              zip’s <code>original</code> folder as a backup.</p>
+              zip’s <code>original</code> folder as a backup.
+            </p>
           </article>
         </div>
       </details>
